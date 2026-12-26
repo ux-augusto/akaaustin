@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austin Garcia, coming soon</title>
+<meta name="description" content="Augusto Garcia, aka Austin, UX and product design leader. A new portfolio is on the way.">
+<meta name="theme-color" content="#eef3f6">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<style>
+@property --line { syntax: '<percentage>'; inherits: true; initial-value: 58%; }
+
+:root { color-scheme: light; --paper: #eef3f6; --ink: #1d2b4f; --sky: #8bd0f9; --pink: #ffbfc2; }
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+
+.page { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+
+/* words */
+.words { position: relative; z-index: 1; pointer-events: none; width: 38%; min-height: 100vh; min-height: 100svh; padding: 52px 0 60px clamp(28px, 4.4vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.say { display: flex; flex-direction: column; gap: 28px; }
+.who { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; }
+.who span { font-weight: 300; }
+h1 { margin: 0 0 0 -.04em; font-weight: 700; font-size: 8.8vw; line-height: .9; letter-spacing: -.055em; }
+.note { margin: 0; font-size: 22px; line-height: 1.45; max-width: 17em; text-wrap: balance; }
+
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.more { pointer-events: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -14px 0; font-size: 20px; font-weight: 600; }
+
+/* the room: a drawing underneath, the finished picture on top, cut at --line */
+.room { position: absolute; inset: 0; --line: 58%; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: --line .4s cubic-bezier(.2, .8, .2, 1); }
+.room.dragging { transition: none; }
+.room img { position: absolute; left: 38%; top: 3%; width: 62%; height: 94%; object-fit: contain; pointer-events: none; }
+.finished { position: absolute; inset: 0; background: var(--sky); clip-path: inset(0 0 0 var(--line)); }
+
+.line { position: absolute; top: 0; bottom: 0; left: var(--line); width: 88px; margin-left: -44px; touch-action: none; }
+.line::before { content: ''; position: absolute; top: 0; bottom: 0; left: 42.5px; width: 3px; background: var(--ink); }
+.grip { position: absolute; top: 90%; left: 16px; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; transition: scale .2s; }
+.room:hover .grip { scale: 1.08; }
+.dragging .grip { scale: .94 !important; }
+.grip svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* keyboard control: a real slider, drawn as the handle above */
+#slider { position: absolute; left: 50%; bottom: 8px; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+#slider:focus-visible ~ .line .grip { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* a phone held sideways */
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .words { padding-top: 24px; padding-bottom: 24px; gap: 16px; }
+  .say { gap: 12px; }
+  .who, .note, .more { font-size: 16px; }
+  .more { margin: -10px 0; min-height: 40px; }
+  h1 { font-size: min(8.6vw, 18vh); }
+}
+
+/* any screen taller than it is wide: words on top, line runs across and drags up */
+@media (max-aspect-ratio: 1/1) {
+  .page { display: flex; flex-direction: column; }
+  .words { width: auto; min-height: 0; padding: clamp(24px, 6.4vw, 56px) clamp(24px, 6.4vw, 56px) 0; justify-content: flex-start; gap: clamp(18px, 2.8vh, 36px); }
+  .say { gap: clamp(14px, 2vh, 24px); }
+  .who { font-size: clamp(17px, 2.6vw, 22px); padding-right: 60px; }
+  .more { position: absolute; top: clamp(24px, 6.4vw, 56px); right: clamp(24px, 6.4vw, 56px); margin: -10px 0 0; font-size: clamp(17px, 2.6vw, 22px); }
+  .more span { display: none; }
+  h1 { font-size: min(25vw, 13.5vh); }
+  .note { font-size: clamp(18px, 3vw, 25px); line-height: 1.4; max-width: 19em; }
+  .room { position: relative; inset: auto; flex: 1 1 auto; min-height: 300px; --line: 46%; cursor: ns-resize; }
+  .room img { left: -6%; top: 0; width: 112%; height: 100%; }
+  .finished { clip-path: inset(var(--line) 0 0 0); }
+  .line { left: 0; right: 0; bottom: auto; top: var(--line); width: auto; height: 88px; margin: -44px 0 0; }
+  .line::before { left: 0; right: 0; top: 42.5px; bottom: auto; width: auto; height: 3px; }
+  .grip { top: 16px; left: auto; right: 12px; margin: 0; }
+  .grip svg { rotate: 90deg; }
+}
+
+/* about: the picture sits on the section's own pink, so it has no edges */
+.about { background: var(--pink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 88px); padding: clamp(72px, 9vw, 150px) clamp(28px, 6vw, 104px) clamp(72px, 9vw, 150px) clamp(16px, 2.4vw, 44px); }
+/* the portrait hangs on the wall above the chair; the light comes from the right, as in the drawing */
+.corner { position: relative; padding-top: 30%; }
+.me { position: absolute; z-index: 1; top: 0; right: 5%; width: 47%; height: auto; aspect-ratio: 4 / 5; box-sizing: border-box; object-fit: cover; border: clamp(7px, .85vw, 14px) solid #2450d8; border-radius: 4px; box-shadow: -14px 18px 26px rgba(125, 45, 65, .28); }
+.chair { position: relative; aspect-ratio: 11 / 10; --undrawn: 0%; }
+.chair img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chair img + img { clip-path: inset(var(--undrawn) 0 0 0); background: var(--pink); }
+.about h2 { margin: 0 0 clamp(24px, 2.6vw, 40px) -.04em; font-weight: 700; font-size: clamp(56px, 6.6vw, 124px); line-height: .92; letter-spacing: -.05em; }
+.about p { margin: 0 0 1em; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.55; max-width: 34em; text-wrap: pretty; }
+.about .lead { font-size: clamp(24px, 2.1vw, 36px); line-height: 1.25; font-weight: 600; letter-spacing: -.02em; max-width: 22em; text-wrap: balance; }
+.facts { margin: clamp(32px, 3vw, 48px) 0 0; display: flex; flex-wrap: wrap; gap: 28px 40px; max-width: 42em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; }
+.facts div:last-child { flex: 1 1 10.6em; }
+.facts dt { font-weight: 700; margin-bottom: 6px; }
+.facts dd { margin: 0; }
+
+.connect { margin-top: clamp(36px, 3.4vw, 56px); container-type: inline-size; }
+.about h3 { margin: 0 0 .35em; font-size: clamp(24px, 2.1vw, 36px); line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px clamp(14px, 1.6vw, 26px); border: 2px solid var(--ink); border-radius: 4px; font-size: clamp(18px, 1.35vw, 21px); font-weight: 600; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
+.button.main { background: var(--ink); color: #fff; }
+@media (hover: hover) {
+  .button.main:hover { background: #2450d8; border-color: #2450d8; }
+  .button:not(.main):hover { background: var(--ink); color: #fff; }
+}
+/* phones, upright or sideways, and any column too narrow for both: one button above the other */
+@media (max-width: 700px), (max-height: 500px) { .buttons { flex-direction: column; max-width: 420px; } }
+@container (max-width: 434px) { .buttons { flex-direction: column; max-width: 420px; } }
+
+@media (max-aspect-ratio: 1/1), (max-width: 820px) {
+  .about { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 32px clamp(24px, 6.4vw, 56px) 72px; }
+  .corner { width: min(100%, 560px); margin: 24px 0 0; }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) { .corner { padding-top: 168px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .about { align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .room, .grip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="page">
+  <div class="words">
+    <p class="who">Augusto Garcia, aka Austin<br><span>UX and product design leader</span></p>
+    <div class="say">
+      <h1>Coming<br>soon</h1>
+      <p class="note">I'm moving into a new portfolio. Thanks for your patience.</p>
+      <a class="more" href="#about">About<span>&nbsp;me</span></a>
+    </div>
+  </div>
+
+  <div class="room" id="room">
+    <img src="studio-drawing.svg" alt="Line drawing of a small studio with a bookcase, a reading chair, a twenty-sided die and a desk with a screen" draggable="false">
+    <div class="finished">
+      <img src="studio-finished.jpg" alt="The same studio finished: a blue bookcase full of books, a yellow reading chair, a red twenty-sided die as a footstool, and a desk with a game controller and a pixel heart on the screen" draggable="false">
+    </div>
+    <input id="slider" type="range" min="0" max="100" step="1" aria-label="Move the line between the drawing and the finished room">
+    <div class="line" aria-hidden="true">
+      <div class="grip"><svg viewBox="0 0 28 28"><path d="M10 8l-6 6 6 6M18 8l6 6-6 6"/></svg></div>
+    </div>
+  </div>
+  </div>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="corner">
+    <img class="me" src="austin.jpg" width="760" height="950" alt="Austin Garcia smiling, with dark curly hair and a beard, wearing a blue shawl-collar cardigan">
+    <div class="chair" id="chair">
+      <img src="about-drawing.svg" alt="">
+      <img src="about-finished.jpg" alt="A yellow reading chair with an open book on the seat, a stack of books behind it, and a game controller and a red twenty-sided die on the rug">
+    </div>
+    </div>
+    <div>
+      <h2 id="about-title">About me</h2>
+      <p class="lead">I lead product design teams, and I build the process that lets them do good work.</p>
+      <p>I've been designing for 15+ years. Most of that time has gone into products for regulated industries, where the details have to be right.</p>
+      <p>Today I lead a design team at Nox Health that spans the US, Portugal and Iceland. I started early in my career as a front-end developer, which has empowered me to work and build with engineers.</p>
+      <p>When I'm not working, I'm probably reading or playing games.</p>
+      <dl class="facts">
+        <div><dt>Where I have worked</dt><dd>Nox Health, healthcare</dd><dd>Truist, fintech</dd><dd>OneTrust, privacy and compliance software</dd></div>
+        <div><dt>Certifications</dt><dd>Deque, accessibility</dd><dd>Nielsen Norman Group, UX&nbsp;Management</dd></div>
+      </dl>
+      <div class="connect">
+        <h3>Let's connect</h3>
+        <p>If you're building a design team, working in a regulated industry, or looking to improve your design system or design operations, send me an invite on LinkedIn. Bonus points if you want to chat about games.</p>
+        <div class="buttons">
+          <a class="button main" href="https://www.linkedin.com/in/augustogarcia/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="button" id="resume" href="Augusto-Garcia-Resume.pdf" download>Download my resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+  const room = document.getElementById('room');
+  const slider = document.getElementById('slider');
+  const tall = matchMedia('(max-aspect-ratio: 1/1)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // how far the line may travel, and where it starts, in percent of the room
+  const range = () => tall.matches ? { min: 4, max: 94, start: 46 } : { min: 38, max: 97, start: 58 };
+  let held = false, nudge;
+
+  const move = (value) => {
+    const r = range();
+    const v = Math.max(r.min, Math.min(r.max, value));
+    room.style.setProperty('--line', v + '%');
+    slider.value = Math.round(v);
+  };
+  const fromPointer = (e) => {
+    const b = room.getBoundingClientRect();
+    move(tall.matches ? (e.clientY - b.top) / b.height * 100 : (e.clientX - b.left) / b.width * 100);
+  };
+  const reset = () => { const r = range(); slider.min = r.min; slider.max = r.max; move(r.start); };
+  const stopNudge = () => { if (nudge) { nudge.cancel(); nudge = null; } };
+
+  // Pressing glides the line over; from then on it stays under the pointer.
+  // By touch, only the line itself can be dragged at once, so a swipe on the picture still scrolls the page and a tap moves the line.
+  let tapped = null;
+  room.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    stopNudge();
+    if (e.pointerType === 'touch' && !e.target.closest('.line')) { tapped = { x: e.clientX, y: e.clientY }; return; }
+    held = true;
+    room.setPointerCapture(e.pointerId);
+    fromPointer(e);
+  });
+  room.addEventListener('pointermove', (e) => {
+    if (!held) return;
+    room.classList.add('dragging');
+    fromPointer(e);
+  });
+  const letGo = () => { held = false; tapped = null; room.classList.remove('dragging'); };
+  room.addEventListener('pointerup', (e) => {
+    if (tapped && Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) < 10) fromPointer(e);
+    letGo();
+  });
+  room.addEventListener('pointercancel', letGo);
+
+  slider.addEventListener('input', () => { stopNudge(); move(Number(slider.value)); });
+  tall.addEventListener('change', reset);
+  reset();
+
+  // the reading chair goes from drawing to finished as it scrolls into view
+  const chair = document.getElementById('chair');
+  const fill = () => {
+    const b = chair.getBoundingClientRect(), h = innerHeight;
+    const done = calm.matches ? 1 : Math.max(0, Math.min(1, (h * .92 - b.top) / (Math.min(b.height, h) * .85)));
+    chair.style.setProperty('--undrawn', (1 - done) * 100 + '%');
+  };
+  addEventListener('scroll', fill, { passive: true });
+  addEventListener('resize', fill);
+  calm.addEventListener('change', fill);
+  fill();
+
+  // once, shortly after loading, the line moves a little to show that it can
+  addEventListener('load', () => setTimeout(() => {
+    if (held || calm.matches || !room.animate || scrollY > 40) return;
+    const s = range().start;
+    nudge = room.animate([{ '--line': s + '%' }, { '--line': (s - 7) + '%', offset: .45 }, { '--line': s + '%' }], { duration: 1300, easing: 'ease-in-out' });
+    nudge.onfinish = () => { nudge = null; };
+  }, 900));
+}
+</script>
+</body>
+</html>
